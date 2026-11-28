@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start - VELORA</title>
+    <link rel="icon" type="image/png" href="cafe-images/Velora.png">
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        body { animation: fadeIn 0.5s ease-in; }
+        body.leaving { opacity: 0; transition: opacity 0.5s; }
+        p:hover { font-size: inherit; } /* يلغي p:hover{font-size:10%} الموجود في main.css */
+
+        .video-box { max-width: 900px; margin: 0 auto; text-align: center; }
+        .video-box h1 { color: #563B2C; margin-bottom: 15px; }
+        #intro-video {
+            width: 100%;
+            border: 6px solid #815C43;
+            border-radius: 15px;
+            background-color: #563B2C;
+            transition: transform 0.5s ease;
+        }
+        #intro-video:hover { transform: scale(1.03); }
+
+        @media (max-width: 768px) {
+            .video-box h1 { font-size: 1.6rem; }
+        }
+        @media (max-width: 480px) {
+            #intro-video { border-width: 3px; }
+            .logo { width: 170px; height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="VELORA logo">
+        <nav class="nav">
+            <a href="index.html" class="page">Home</a>
+            <a href="menuItem.html" class="page">Menu Items</a>
+            <a href="menu.html" class="page">Menu</a>
+            <a href="Recipe.html" class="page">Recipe</a>
+            <a href="about-us.html" class="page">About Us</a>
+            <a href="Rate%20Us.html" class="page">Rate Us</a>
+            <a href="faq.html" class="page">FAQ</a>
+        </nav>
+    </header>
+
+    <main class="video-box">
+        <h1>Welcome to VELORA</h1>
+        <video id="intro-video" controls preload="metadata">
+            <source src="video/intro.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <p>Scroll down to see our menu</p>
+    </main>
+
+    <p><a href="menuItem.html">Next: Menu Items</a></p>
+
+    <footer>
+        <p>© 2026 VELORA · Umm Al-Qura University</p>
+    </footer>
+
+    <!-- السكرول عند نهاية الصفحة ينقل للصفحة التالية (نفس أسلوب باقي الصفحات) -->
+    <script>
+        let canLeave = false;
+        let startY = 0;
+
+        function atBottom() {
+            return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        }
+        function goNext() {
+            document.body.classList.add("leaving");
+            setTimeout(function () { location.href = "menuItem.html"; }, 500);
+        }
+        window.onscroll = function () {
+            canLeave = false;
+            if (atBottom()) {
+                setTimeout(function () { canLeave = atBottom(); }, 700);
+            }
+        };
+        window.onload = window.onscroll;
+        window.onwheel = function (e) { if (canLeave && e.deltaY > 0) goNext(); };
+        window.ontouchstart = function (e) { startY = e.touches[0].clientY; };
+        window.ontouchend = function (e) {
+            if (canLeave && startY - e.changedTouches[0].clientY > 60) goNext();
+        };
+    </script>
+</body>
+</html>
