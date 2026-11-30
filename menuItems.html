@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Valora cafe</title>
+        
+        <title>Velora cafe</title>
          <link rel="stylesheet" href="main.css">
          <meta name="viewport" content="width=device-width, initial-scale=1">
          <link rel="icon" type="image/png" href="cafe-images/Velora.png">
          <style>
+
+            /*Nora notes to remember: prespective is for depth so css knows how far something is from the viewer
+        the smaller the number is the more 3d something. the bigger the mofre subtle it is */
             .title-menu{
                    color: #563B2C;
                    text-align:center;
                    
             }
+        
             #menu-items {
                 grid-template-columns: 1fr 1fr ;
                display: grid;
@@ -21,8 +26,9 @@
                border-color:#815C43;
                border-radius: 10px;
                    }
-            
-             .item {
+            /* both the back and the front needs backface-visibility: hidden; so when the card spins
+             each side that uneeded will hid*/
+             .item-front {
                 background-color: #c4a380;
                 text-align: center;
                 border: 3px solid #563B2C;
@@ -30,8 +36,12 @@
                 padding:30px;
                 border-radius: 10px;
                 font-weight: bold;
+                backface-visibility: hidden;
+                 position: relative;
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
                     } 
-           
+    
              .item-footer{
                 background-color:#815C43;
                 font-weight:bold;
@@ -43,7 +53,33 @@
          }
          .image-item{
             border-radius: 10px;
+         } 
+         .item-back{
+            background-color: #412a12;
+            color:#c4a380;
+            font-weight:bolder;
+             text-align: center;
+             justify-content: center;
+             align-items: center; 
+             padding:30px;
+                border-radius: 10px;
+           backface-visibility: hidden;
+           position: absolute;
+           transform: rotateY(180deg);
+            position: absolute;
+    inset: 0;
+   
+    -webkit-backface-visibility: hidden;
+   
          }
+         .food{
+             perspective: 1000px;
+         }
+         /* transform: rotateY(180deg); rotates it */
+         .inner.active {
+    transform: rotateY(180deg);
+    
+}
           
            @media (max-width: 767px) {
                 .item-desc{
@@ -56,6 +92,13 @@
                    font-size:15px;
                 }
                   }
+    /*inner is the card itself, it has front and back, and we want both to hav 3d look so i used  transform-style: preserve-3d;
+    */
+    .inner {
+   position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
 
                 
             @media (min-width: 768px)  {
@@ -96,13 +139,14 @@
         <image src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" hieght="20%" width="20%"></image>
         <image src="cafe-images/Velora.png" height="200" width="250" class="logo"></image>
        <nav class="nav">
-            <a href="home.html" class="page">Home</a>
+         <a href="home.html" class="page">Home</a>
+            
             <a href="intro.html" class="page">intro</a>
             <a href="menuItems.html" class="page">Menu Items</a>
             <a href="menu.html" class="page">Menu</a>
             <a href="Recipe.html" class="page">Recipe</a>
             <a href="about-us.html" class="page">About Us</a>
-            <a href="rate-us.html" class="page">Rate Us</a>
+            <a href="Rate-us.html" class="page">Rate Us</a>
             <a href="faq.html" class="page">FAQ</a>
        </nav>
     </header>
@@ -112,10 +156,15 @@
         <h2 class="title-menu">
             Menu Items
         </h2>
-        <div id="menu-items">
-            <div class="item">
-                 <image src="cafe-images/coffee-item.jpg" height=80% width="80%" class="image-item"></image>
-                 <div class="card">
+        <h3 class="title-menu">(click each card for more info)</h3>
+       <div id="menu-items">
+
+    <!-- Coffees -->
+    <div class="food">
+        <div class="inner">
+            <div class="item-front">
+                <img src="cafe-images/coffee-item.jpg" height="80%" width="80%" class="image-item" alt="Coffee">
+                <div class="card">
                     <h3 class="menu-item">Coffees</h3>
                     <p class="item-desc">Enjoy our coffee</p>
                     <footer class="item-footer">
@@ -123,19 +172,55 @@
                     </footer>
                 </div>
             </div>
-            <div class="item">
-                 <image src="cafe-images/Todays-special.jpg" height=80% width="80%" class="image-item"></image>
-                 <div class="card">
+
+            <div class="item-back">
+                <p>We have</p>
+                <ul>
+                    <li>Espresso</li>
+                    <li>Cappuccino</li>
+                    <li>Latte</li>
+                    <li>Flat white</li>
+                    <li>Americano</li>
+                    <li>Mocha</li>
+                    <li>Iced coffee</li>
+                    <li>Matcha</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Specials -->
+    <div class="food">
+        <div class="inner">
+            <div class="item-front">
+                <img src="cafe-images/Todays-special.jpg" height="80%" width="80%" class="image-item" alt="Today's specials">
+                <div class="card">
                     <h3 class="menu-item">Todays Specials</h3>
-                    <p class="item-desc">Fun little surpises only found in our little corner</p>
+                    <p class="item-desc">Fun little surprises only found in our little corner</p>
                     <footer class="item-footer">
                         <a href="menu.html#specials" class="item-link">View</a>
                     </footer>
                 </div>
             </div>
-            <div class="item">
-                 <image src="cafe-images/Savory-items.jpeg" height=80% width="80%" class="image-item"></image>
-                 <div class="card">
+
+            <div class="item-back">
+                <p>We have</p>
+                <ul>
+                    <li>Rose latte</li>
+                    <li>Pistachio latte</li>
+                    <li>Hazelnut latte</li>
+                    <li>White mocha</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Savory -->
+    <div class="food">
+        <div class="inner">
+            <div class="item-front">
+                <img src="cafe-images/Savory-items.jpeg" height="80%" width="80%" class="image-item" alt="Savory food">
+                <div class="card">
                     <h3 class="menu-item">Savory</h3>
                     <p class="item-desc">Our Chicken Pesto Panini is to die for</p>
                     <footer class="item-footer">
@@ -143,9 +228,26 @@
                     </footer>
                 </div>
             </div>
-            <div class="item">
-                 <image src="cafe-images/sweets-item.jpg" height=80% width="80%" class="image-item"></image>
-                 <div class="card">
+
+            <div class="item-back">
+                <p>We have</p>
+                <ul>
+                    <li>Chicken Pesto Panini</li>
+                    <li>Avocado Toast</li>
+                    <li>Mini Margherita Pizza</li>
+                    <li>Grilled Halloumi Sandwich</li>
+                    <li>Spinach & Feta Pastry</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desserts -->
+    <div class="food">
+        <div class="inner">
+            <div class="item-front">
+                <img src="cafe-images/sweets-item.jpg" height="80%" width="80%" class="image-item" alt="Desserts">
+                <div class="card">
                     <h3 class="menu-item">Desserts</h3>
                     <p class="item-desc">You deserve a little treat</p>
                     <footer class="item-footer">
@@ -153,9 +255,23 @@
                     </footer>
                 </div>
             </div>
-            
+
+            <div class="item-back">
+                <p>We have</p>
+                <ul>
+                    <li>Cheese cake</li>
+                    <li>Chocolate brownie</li>
+                    <li>Cinnamon rolls</li>
+                    <li>Tiramisu</li>
+                    <li>Cookies</li>
+                    <li>Mini fruit tarts</li>
+                    <li>Chocolate dipped strawberries</li>
+                </ul>
             </div>
         </div>
+    </div>
+
+</div>
              
     <p><a href="menu.html">Next: menu </a></p>
     <footer>
@@ -170,8 +286,12 @@
               currentIndex = (currentIndex + 1) % images.length;
                  images[currentIndex].classList.add("active")
         }
-         
-        setInterval(slidess, 3000);
+         let cardSideFront=document.querySelectorAll(".inner");
+         cardSideFront.forEach(c=>{c.addEventListener("click", function(){
+             let t=c.classList.toggle("active");
+           })})
+       
+        
         let canLeave = false;
         let startY = 0;
 
@@ -203,4 +323,4 @@
         };
     </script>
     </body>
-</html>`    `
+</html>
