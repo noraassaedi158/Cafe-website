@@ -73,7 +73,9 @@ p{
     margin: auto; /*this makes it in the middle horizontally*/ }
  
            @media (max-width: 800px) {
-            
+                 .i{
+                    display: block;
+                 }
                 .nav{
                     flex-direction: column;
                     display:none;
@@ -109,6 +111,9 @@ p{
 
               /* LAPTOP / DESKTOP */
              @media (min-width: 801px){
+                .i{
+                    display:none;
+                }
                 .phone-burger
                 {
                     display:none;
@@ -151,5 +156,8 @@ p{
                     transition: transform 0.5s ease;
                                                     }
                } 
+
+
+
 
 
