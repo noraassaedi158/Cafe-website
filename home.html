@@ -40,14 +40,6 @@
 </head>
 <body>
     <header>
-         <div class="slideShow">
-        <ul class="slide">
-            <li id="slideOne"><img src= cafe-images/slideshow1.png  ></li>
-             <li id="slideTwo"><img src= cafe-images/slideshow2.png ></li>
-              <li id="slideThree"><img src= cafe-images/slideshow3.png></li>
-             <li id="slideFour"><img src= cafe-images/slideshow4.png ></li>
-        </ul>  
-        </div>
         <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="VELORA logo">
         <nav class="nav">
                <a href="home.html" class="page">Home</a>
@@ -86,6 +78,14 @@
 
     <!-- السكرول عند نهاية الصفحة ينقل للصفحة التالية (نفس أسلوب باقي الصفحات) -->
     <script>
+        let images=document.querySelectorAll(".slide img")
+        let currentIndex = 0;
+        images[currentIndex].classList.add("active");
+        function slidess(){
+            images[currentIndex].classList.remove("active")
+              currentIndex = (currentIndex + 1) % images.length;
+                 images[currentIndex].classList.add("active")
+        }
         let canLeave = false;
         let startY = 0;
 
