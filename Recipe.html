@@ -110,10 +110,10 @@
              <li id="slideFour"><img src= cafe-images/slideshow4.png ></li>
         </ul>  
         </div>
-            <image src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" hieght="20%" width="20%"></image>
+             <button style=" background-color: #815C43;" class="i"><image src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" hieght="20%" width="20%"></image> </button> 
             <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="VELORA logo">
             <nav class="nav">
-                    <a href="home.html" class="page">Home</a>
+                 <a href="home.html" class="page">Home</a>
             <a href="intro.html" class="page">intro</a>
             <a href="menuItems.html" class="page">Menu Items</a>
             <a href="menu.html" class="page">Menu</a>
@@ -690,6 +690,12 @@
             window.ontouchend = function (e) {
                 if (canLeave && startY - e.changedTouches[0].clientY > 60) goNext();
             };
+             const burger =document.querySelector(".phone-burger");
+const nav = document.querySelector(".nav");
+
+burger.addEventListener("click", function() {
+    nav.classList.toggle("active");
+});
         </script>
     </body>
 </html>
