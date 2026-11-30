@@ -45,7 +45,7 @@
         </div>
         <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="VELORA logo">
         <nav class="nav">
-                <a href="home.html" class="page">Home</a>
+            <a href="home.html" class="page">Home</a>
             <a href="intro.html" class="page">intro</a>
             <a href="menuItems.html" class="page">Menu Items</a>
             <a href="menu.html" class="page">Menu</a>
@@ -73,6 +73,16 @@
 
     <!-- السكرول عند نهاية الصفحة ينقل للصفحة التالية (نفس أسلوب باقي الصفحات) -->
     <script>
+         let images=document.querySelectorAll(".slide img")
+        let currentIndex = 0;
+        images[currentIndex].classList.add("active");
+        function slidess(){
+            images[currentIndex].classList.remove("active")
+              currentIndex = (currentIndex + 1) % images.length;
+                 images[currentIndex].classList.add("active")
+        }
+         
+        setInterval(slidess, 3000);
         let canLeave = false;
         let startY = 0;
 
