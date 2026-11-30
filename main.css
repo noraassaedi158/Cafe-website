@@ -21,13 +21,12 @@ border-radius: 10px;
 
 }
 .slideShow{
-
- 
   z-index: 2;
   display: flex;
     justify-content: center;
     align-items: center; 
-   
+   border-radius: 80px;
+   padding:0.1%;
 }
 .slide{
       display: grid;
@@ -73,15 +72,21 @@ p{
     display: block; /*turn image into block because inline you cant put it in the middle */
     margin: auto; /*this makes it in the middle horizontally*/ }
  
-           @media (max-width: 767px) {
+           @media (max-width: 800px) {
             
                 .nav{
                     flex-direction: column;
                     display:none;
                 }
                 .phone-burger{
-                    display:block;
-                    
+                  display: block;
+        background-color: #815C43;
+        color: white;
+        border: none;
+        padding: 10px;
+        font-size: 24px;
+        cursor: pointer;
+        border-radius: 8px;
                 }
                 body{
                      
@@ -94,15 +99,16 @@ p{
                 }
                 .page{
                       display: flex;
-                      flex-direction: row;
+                      flex-direction:row;
                       gap: 1rem;
+                      padding:0.5rem
                 }
                   }
 
         
 
               /* LAPTOP / DESKTOP */
-             @media (min-width: 768px){
+             @media (min-width: 801px){
                 .phone-burger
                 {
                     display:none;
