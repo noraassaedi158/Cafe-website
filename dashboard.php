@@ -15,9 +15,8 @@
     <!-- كل بنت لها ملف داخل مجلد dashboard، ويظهر قسمها إذا كان ملفها موجود -->
     <?php
     $sections = [
-        "dashboard/offers.php",      // رغد
-        "dashboard/menu_items.php",  // نورة
-        "dashboard/recipes.php",     // رزان
+        "dashboard/menuItems.php",   // نورة
+        // "dashboard/recipes.php",  // رزان: موقوف مؤقتاً لين يتصلح الملف
         "dashboard/reviews.php"      // مشاعل
     ];
 
