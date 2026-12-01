@@ -1,30 +1,30 @@
 <?php
 // menuItems.php
 require_once __DIR__ . "/db.php";
-//make categories 
+
 $categories = [
     "Coffee" => [
         "title" => "Coffees",
         "image" => "coffee-item.jpg",
-        "description" => "Enjoy our coffee",
+        "tagline" => "Enjoy our coffee",
         "anchor" => "coffees"
     ],
     "Specials" => [
         "title" => "Today's Specials",
         "image" => "Todays-special.jpg",
-        "description" => "Fun little surprises only found in our little corner",
+        "tagline" => "Fun little surprises only found in our little corner",
         "anchor" => "specials"
     ],
     "Savory" => [
         "title" => "Savory",
         "image" => "Savory-items.jpeg",
-        "description" => "Our Chicken Pesto Panini is to die for",
+        "tagline" => "Our Chicken Pesto Panini is to die for",
         "anchor" => "savorys"
     ],
     "Desserts" => [
         "title" => "Desserts",
         "image" => "sweets-item.jpg",
-        "description" => "You deserve a little treat",
+        "tagline" => "You deserve a little treat",
         "anchor" => "desserts"
     ]
 ];
@@ -102,7 +102,7 @@ function h($value) {
         </ul>
     </div>
     <button style="background-color:#815C43;" class="i" type="button">
-    <img src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" alt="Open navigation" width="20%">
+        <img src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" alt="Open navigation" width="20%">
     </button>
     <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="Velora">
     <nav class="nav">
@@ -130,7 +130,7 @@ function h($value) {
                      class="image-item" alt="<?= h($details["title"]) ?>">
                 <div class="card">
                     <h3 class="menu-item"><?= h($details["title"]) ?></h3>
-                    <p class="item-desc"><?= h($details["description"]) ?></p>
+                    <p class="item-desc"><?= h($details["tagline"]) ?></p>
                     <footer class="item-footer">
                         <a href="menu.php#<?= h($details["anchor"]) ?>" class="item-link">View</a>
                     </footer>
@@ -157,6 +157,47 @@ function h($value) {
 <footer><p>© 2026 Velora cafe · Umm Al-Qura University</p></footer>
 
 <script>
+   // Scroll to next page when reaching the bottom
+let canLeave = false;
+let startY = 0;
+
+function atBottom() {
+    return window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+}
+
+function goNext() {
+    document.body.classList.add("leaving");
+    setTimeout(function () {
+        location.href = "menu.php";
+    }, 500);
+}
+
+window.onscroll = function () {
+    canLeave = false;
+
+    if (atBottom()) {
+        setTimeout(function () {
+            canLeave = atBottom();
+        }, 700);
+    }
+};
+
+window.onload = window.onscroll;
+
+window.onwheel = function (e) {
+    if (canLeave && e.deltaY > 0) goNext();
+};
+
+window.ontouchstart = function (e) {
+    startY = e.touches[0].clientY;
+};
+
+window.ontouchend = function (e) {
+    if (canLeave && startY - e.changedTouches[0].clientY > 60) {
+        goNext();
+    }
+};
     const images = document.querySelectorAll(".slide img");
     let currentIndex = 0;
     if (images.length) {
