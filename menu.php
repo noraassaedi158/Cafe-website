@@ -1,7 +1,7 @@
 <?php
-//i need db to get info
+// menu.php
 require_once __DIR__ . "/db.php";
-//
+
 $categories = [
     "Coffee" => ["title" => "Coffee", "anchor" => "coffees", "hasSizes" => true],
     "Specials" => ["title" => "Valores specials", "anchor" => "specials", "hasSizes" => true],
@@ -10,24 +10,19 @@ $categories = [
 ];
 
 $itemsByCategory = [];
-// query to get from db by the id
 $sql = "SELECT id, name, category, description, image, price, price_medium, price_large
         FROM menu_items ORDER BY id";
-//send the the value into resualt
 $result = mysqli_query($conn, $sql);
-//if there is a row store it in item
+
 if ($result) {
     while ($item = mysqli_fetch_assoc($result)) {
-        //store value in its correct category
         $itemsByCategory[$item["category"]][] = $item;
     }
 }
-//function to display data from db right
+
 function h($value) {
-    // value is the input, ENT_QUOTES, "UTF-8" makes the input readable and displayed well
     return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -38,7 +33,6 @@ function h($value) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="cafe-images/Velora.png">
     <style>
-
         td {
             border-color:#815C43; border-collapse:collapse; color:#815C43;
             font-weight:bold; border-radius:20px; border:3px solid;
@@ -93,9 +87,8 @@ function h($value) {
         <a href="faq.html" class="page">FAQ</a>
     </nav>
 </header>
-/// for loop that goes through all the categories to extract data
+
 <?php foreach ($categories as $categoryKey => $categoryDetails): ?>
-    //print each categorykey and the things inside the categoryKey with category Details because its two d array
     <p class="<?= h($categoryKey) ?>-title"><?= h($categoryDetails["title"]) ?></p>
     <table class="menu-table" id="<?= h($categoryDetails["anchor"]) ?>">
         <thead>
@@ -176,6 +169,47 @@ function h($value) {
     if (burger && nav) {
         burger.addEventListener("click", () => nav.classList.toggle("active"));
     }
+    // Scroll to next page when reaching the bottom
+let canLeave = false;
+let startY = 0;
+
+function atBottom() {
+    return window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+}
+
+function goNext() {
+    document.body.classList.add("leaving");
+    setTimeout(function () {
+        location.href = "Recipe.php";
+    }, 500);
+}
+
+window.onscroll = function () {
+    canLeave = false;
+
+    if (atBottom()) {
+        setTimeout(function () {
+            canLeave = atBottom();
+        }, 700);
+    }
+};
+
+window.onload = window.onscroll;
+
+window.onwheel = function (e) {
+    if (canLeave && e.deltaY > 0) goNext();
+};
+
+window.ontouchstart = function (e) {
+    startY = e.touches[0].clientY;
+};
+
+window.ontouchend = function (e) {
+    if (canLeave && startY - e.changedTouches[0].clientY > 60) {
+        goNext();
+    }
+};
 </script>
 </body>
 </html>
