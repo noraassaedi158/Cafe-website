@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" href="cafe-images/Velora.png">
 
     <style>
-        /* الصفحة تظهر بنعومة لما تفتح (نفس باقي الصفحات) */
+        /* الصفحة تظهر بنعومة لما تفتح  */
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -48,7 +48,7 @@
             font-weight: bold;
         }
 
-        /* كل سؤال في كرت لحاله (نفس شكل كروت المنيو) */
+        /* كل سؤال في كرت لحاله  */
         .question {
             max-width: 500px;
             margin: 30vh auto;
@@ -140,8 +140,8 @@
         <nav class="nav">
                 <a href="home.html" class="page">Home</a>
             <a href="intro.html" class="page">intro</a>
-            <a href="menuItems.html" class="page">Menu Items</a>
-            <a href="menu.html" class="page">Menu</a>
+            <a href="menuItems.php" class="page">Menu Items</a>
+            <a href="menu.php" class="page">Menu</a>
             <a href="Recipe.html" class="page">Recipe</a>
             <a href="about-us.html" class="page">About Us</a>
             <a href="rate-us.html" class="page">Rate Us</a>
@@ -203,7 +203,7 @@
         }
          
         setInterval(slidess, 3000);
-        // ===== التحقق من الفورم =====
+        // ===== يتحقق من الفورم =====
         document.getElementById("review-form").onsubmit = function (e) {
             e.preventDefault(); // نوقف الإرسال لين نتأكد من البيانات
 
@@ -213,7 +213,7 @@
             let feedback = document.getElementById("feedback").value.trim();
             let message = document.getElementById("form-message");
 
-            // شكل الإيميل الصحيح: شي@شي.شي
+            // شكل الإيميل الصحيح:
             let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
             if (name === "") {
@@ -238,7 +238,7 @@
             }
         };
 
-        // ===== في آخر الصفحة، السكرول ينقلك لصفحة FAQ (نفس كود باقي الصفحات) =====
+        // ===== في آخر الصفحة، السكرول ينقلك لصفحة FAQ  =====
         let canLeave = false;
         let startY = 0;
 
