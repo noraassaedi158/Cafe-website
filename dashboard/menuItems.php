@@ -1,12 +1,16 @@
 <?php
+
 require_once __DIR__ . "/../db.php";
+
 $message = "";
 $error = "";
 $categories = ["Coffee", "Specials", "Savory", "Desserts"];
 $scriptName = htmlspecialchars($_SERVER["PHP_SELF"], ENT_QUOTES, "UTF-8");
+
 function h($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
 }
+
 // Handle form submissions.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $action = $_POST["action"] ?? "";
@@ -95,6 +99,121 @@ if ($search !== "") {
     $itemsResult = mysqli_query($conn, "SELECT * FROM menu_items ORDER BY category, name");
 }
 ?>
+<style>
+    
+    .menu-crud {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+        background-color: #c4a380;
+        border: 3px solid #563B2C;
+        border-radius: 10px;
+        color: #563B2C;
+    }
+    .menu-crud h2,
+    .menu-crud h3 {
+        text-align: center;
+    }
+    .menu-crud hr {
+        border: 1px solid #815C43;
+        margin: 25px 0;
+    }
+   
+    .menu-crud form[method="post"]:not([style]) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .menu-crud form[method="post"]:not([style]) p {
+        margin: 0;
+        text-align: left;
+    }
+    #drink-prices {
+        display: contents;
+    }
+    .menu-crud label {
+        font-weight: bold;
+    }
+    .menu-crud input[type="text"],
+    .menu-crud input[type="number"],
+    .menu-crud input[type="search"],
+    .menu-crud select,
+    .menu-crud textarea {
+        width: 100%;
+        padding: 8px;
+        border: 2px solid #815C43;
+        border-radius: 10px;
+        background-color: #E9D8C4;
+        box-sizing: border-box;
+    }
+    .menu-crud form[method="post"]:not([style]) button {
+        grid-column: 1 / 3;
+        justify-self: center;
+    }
+ 
+    .menu-crud form[method="get"] {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .menu-crud form[method="get"] input {
+        width: 50%;
+    }
+  
+    .menu-crud button,
+    .menu-crud td a,
+    .menu-crud form[method="get"] a {
+        padding: 8px 15px;
+        background-color: #563B2C;
+        color: #E9D8C4;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s ease;
+    }
+    .menu-crud button:hover,
+    .menu-crud td a:hover {
+        background-color: #815C43;
+    }
+    .menu-crud td form button {
+        background-color: #B85B56;
+    }
+    
+    .menu-crud table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #E9D8C4;
+    }
+    .menu-crud th,
+    .menu-crud td {
+        border: 2px solid #815C43;
+        padding: 8px;
+        text-align: center;
+    }
+    .menu-crud th {
+        background-color: #815C43;
+        color: #E9D8C4;
+    }
+    @media (max-width: 767px) {
+        .menu-crud {
+            margin: 15px;
+            overflow-x: auto;
+        }
+        .menu-crud form[method="post"]:not([style]) {
+            grid-template-columns: 1fr;
+        }
+        .menu-crud form[method="post"]:not([style]) button {
+            grid-column: 1;
+        }
+        .menu-crud form[method="get"] input {
+            width: 100%;
+        }
+    }
+</style>
 
 <section class="menu-crud">
     <h2>Manage Menu Items</h2>
@@ -158,7 +277,7 @@ if ($search !== "") {
     </form>
 
     <div style="overflow-x:auto;">
-    <table border="1" cellpadding="8" cellspacing="0">
+    <table>
         <thead>
             <tr>
                 <th>ID</th><th>Name</th><th>Category</th><th>Small / Regular</th>
