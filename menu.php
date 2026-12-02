@@ -181,7 +181,7 @@ function atBottom() {
 function goNext() {
     document.body.classList.add("leaving");
     setTimeout(function () {
-        location.href = "Recipe.php";
+        location.href = "Recipe.html";
     }, 500);
 }
 
