@@ -112,7 +112,7 @@ function h($value) {
         <a href="menu.php" class="page">Menu</a>
         <a href="Recipe.html" class="page">Recipe</a>
         <a href="about-us.html" class="page">About Us</a>
-        <a href="Rate-us.html" class="page">Rate Us</a>
+        <a href="rate-us.html" class="page">Rate Us</a>
         <a href="faq.html" class="page">FAQ</a>
     </nav>
 </header>
