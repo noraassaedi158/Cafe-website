@@ -105,12 +105,12 @@ function h($value) {
         <img src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" alt="Open navigation" width="20%">
     </button>
     <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="Velora">
-    <nav class="nav">
+       <nav class="nav">
         <a href="home.html" class="page">Home</a>
         <a href="intro.html" class="page">Intro</a>
         <a href="menuItems.php" class="page">Menu Items</a>
         <a href="menu.php" class="page">Menu</a>
-        <a href="Recipe.html" class="page">Recipe</a>
+        <a href="Recipe.php" class="page">Recipe</a>
         <a href="about-us.html" class="page">About Us</a>
         <a href="rate-us.html" class="page">Rate Us</a>
         <a href="faq.html" class="page">FAQ</a>
