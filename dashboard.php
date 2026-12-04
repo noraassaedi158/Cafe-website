@@ -1,4 +1,4 @@
-<?php include "db.php"; ?>
+<?php ob_start(); include "db.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -16,7 +16,7 @@
     <?php
     $sections = [
         "dashboard/menuItems.php",   // نورة
-        // "dashboard/recipes.php",  // رزان: موقوف مؤقتاً لين يتصلح الملف
+        "dashboard/recipes.php",  // رزان 
         "dashboard/reviews.php"      // مشاعل
     ];
 
