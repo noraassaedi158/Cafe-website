@@ -153,7 +153,7 @@ th {
     <tr>
 <!-- making the tables-->
         <th><?= h($categoryDetails["title"]) ?></th>
-        <!-- not everything we have has size, so if ot doesnt dont add this row--><?php if ($categoryDetails["hasSizes"]): ?><th>Size</th><?php endif; ?>n 
+        <!-- not everything we have has size, so if ot doesnt dont add this row--><?php if ($categoryDetails["hasSizes"]): ?><th>Size</th><?php endif; ?> 
     <th>Price</th>
 </tr></thead>
     <tbody>
@@ -180,14 +180,14 @@ th {
                             <button type="button" class="m" data-size="medium">M</button>
                             <button type="button" class="l" data-size="large">L</button>
             </td>
-                <td class="price"></td>
-                <!--get prices from insie items-->
-                data-small="<?= h($item["price"]) ?>"
-                data-medium="<?= h($item["price_medium"]) ?>"
-                data-large="<?= h($item["price_large"]) ?>">
-                <!-- this isw short for ewcho btw-->
-                <?= h($item["price"]) ?> SAR
-            </td>
+              <!--get prices from insie items-->
+<td class="price"
+data-small="<?= h($item["price"]) ?>"
+data-medium="<?= h($item["price_medium"]) ?>"
+data-large="<?= h($item["price_large"]) ?>">
+<!-- this isw short for ewcho btw-->
+<?= h($item["price"]) ?> SAR
+</td>
         <?php else: ?>
                         <!--this is if there is no buttons just show[proces--><td class="price"><?= h($item["price"]) ?> SAR</td>
     <?php endif; ?>
@@ -202,7 +202,7 @@ th {
 
 <br>
 <p style="font-size:1em;">Hope you enjoy :3</p>
-<p style="font-size:1em;"><a href="Recipe.php">Next: Recipe</a></p>
+<p style="font-size:1em;"><a href="Recipe.html">Next: Recipe</a></p>
 <footer><p style="font-size:1em;">© 2026 Valora · Umm Al-Qura University</p></footer>
 
 <script>
