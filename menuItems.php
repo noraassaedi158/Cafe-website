@@ -127,7 +127,7 @@ padding:30px;
 border-radius:10px; 
 backface-visibility:hidden;
     position:absolute;
-            /* this makes the back card face away so its not goofy */.
+            /* this makes the back card face away so its not goofy */
 transform:rotateY(180deg);
     inset:0; /* top: 0;
 right: 0;
