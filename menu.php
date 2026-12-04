@@ -202,7 +202,7 @@ th {
 
 <br>
 <p style="font-size:1em;">Hope you enjoy :3</p>
-<p style="font-size:1em;"><a href="Recipe.html">Next: Recipe</a></p>
+<p style="font-size:1em;"><a href="Recipe.php">Next: Recipe</a></p>
 <footer><p style="font-size:1em;">© 2026 Valora · Umm Al-Qura University</p></footer>
 
 <script>
