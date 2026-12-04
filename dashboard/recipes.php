@@ -4,7 +4,7 @@
  * This file is included by the main dashboard.php file.
  * It uses the $conn connection created by the parent dashboard; do not include db.php here.
  */
-
+require_once __DIR__ . "/../db.php";
 function velora_recipe_h($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
