@@ -1,7 +1,7 @@
 <?php
 // ===== قسم التقييمات (مشاعل) =====
 // $conn جاي من db.php لأن dashboard.php مسوي له include
-
+require_once __DIR__ . "/../db.php";
 // ترجع لصفحة الـ dashboard بعد أي عملية، عشان لو حدثتي الصفحة ما تتكرر العملية
 function review_redirect($msg) {
     echo "<script>location.href = 'dashboard.php?review_msg=$msg#reviews-section';</script>";
