@@ -3,7 +3,7 @@
 <html>
 <head>
     <title>Velora cafe - FAQ</title>
-
+    
     <meta charset="UTF-8"> <!--بعرض الحروف العربية والانقلش والرموز بشكل صحيح-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--يخلي الصفحة تناسب مع احجام الشاشات-->
 
@@ -16,7 +16,7 @@
             from { opacity: 0; }
             to { opacity: 1; }
         }
-         p:hover { font-size: inherit; }
+        p:hover { font-size: inherit; } /* يلغي p:hover{font-size:10%} الموجود في main.css */
         body {
             animation: fadeIn 0.5s ease-in;
         }
@@ -66,7 +66,7 @@
             font-size: 22px;
         }
 
-        /* كل سؤال في كرت لحاله (نفس شكل كروت المنيو) */
+        /* كل سؤال في كرت لحاله  */
         .faq-item {
             max-width: 600px;
             margin: 30vh auto;
@@ -121,16 +121,26 @@
 <body>
 
     <header>
+         <div class="slideShow">
+        <ul class="slide">
+            <li id="slideOne"><img src= cafe-images/slideshow1.png  ></li>
+             <li id="slideTwo"><img src= cafe-images/slideshow2.png ></li>
+              <li id="slideThree"><img src= cafe-images/slideshow3.png></li>
+             <li id="slideFour"><img src= cafe-images/slideshow4.png ></li>
+        </ul>  
+        </div>
+         <button style=" background-color: #815C43;" class="i"><image src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" hieght="20%" width="20%"></image> </button> 
         <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="Velora cafe">
-        <nav class="nav">
-            <a href="index.html" class="page">Home</a>
-            <a href="menuItems.html" class="page">Menu Items</a>
-            <a href="menu.html" class="page">Menu</a>
-            <a href="Recipe.html" class="page">Recipe</a>
-            <a href="about-us.html" class="page">About Us</a>
-            <a href="rate-us.html" class="page">Rate Us</a>
-            <a href="faq.html" class="page">FAQ</a>
-        </nav>
+           <nav class="nav">
+        <a href="home.html" class="page">Home</a>
+        <a href="intro.html" class="page">Intro</a>
+        <a href="menuItems.php" class="page">Menu Items</a>
+        <a href="menu.php" class="page">Menu</a>
+        <a href="Recipe.php" class="page">Recipe</a>
+        <a href="about-us.html" class="page">About Us</a>
+        <a href="rate-us.html" class="page">Rate Us</a>
+        <a href="faq.html" class="page">FAQ</a>
+    </nav>
     </header>
 
     <main>
@@ -141,7 +151,7 @@
 
             <li class="faq-item">
                 <h3 class="faq-question">What are your opening hours?</h3>
-                <p class="faq-answer">We are open daily from 7:00 AM to 12:00 AM. Check the opening hours table on our home page for details.</p>
+                <p class="faq-answer">Sunday to Thursday from 7:00 AM to 11:00 PM, Friday from 2:00 PM to 12:00 AM, and Saturday from 8:00 AM to 12:00 AM. Check the opening hours table on our <a href="home.html">home page</a>.</p>
             </li>
 
             <li class="faq-item">
@@ -161,14 +171,14 @@
 
             <li class="faq-item">
                 <h3 class="faq-question">How can I share my opinion about the café?</h3>
-                <p class="faq-answer">We'd love to hear from you! Visit our <a href="Recipe.php">Rate Us</a> page and leave your review.</p>
+                <p class="faq-answer">We'd love to hear from you! Visit our <a href="rate-us.html">Rate Us</a> page and leave your review.</p>
             </li>
 
         </ol>
 
     </main>
 
-    <p><a href="index.html">Back to Home</a></p>
+    <p><a href="home.html">Back to Home</a></p>
 
     <footer>
         <p>© 2026 Velora cafe · Umm Al-Qura University</p>
@@ -176,6 +186,16 @@
 
     <!-- آخر صفحة: السكرول في النهاية يرجعك للصفحة الأولى -->
     <script>
+         let images=document.querySelectorAll(".slide img")
+        let currentIndex = 0;
+        images[currentIndex].classList.add("active");
+        function slidess(){
+            images[currentIndex].classList.remove("active")
+              currentIndex = (currentIndex + 1) % images.length;
+                 images[currentIndex].classList.add("active")
+        }
+         
+        setInterval(slidess, 3000);
         let canLeave = false;
         let startY = 0;
 
@@ -185,7 +205,7 @@
 
         function goNext() {
             document.body.classList.add("leaving");
-            setTimeout(function () { location.href = "index.html"; }, 500);
+            setTimeout(function () { location.href = "home.html"; }, 500);
         }
 
         window.onscroll = function () {
@@ -205,6 +225,12 @@
         window.ontouchend = function (e) {
             if (canLeave && startY - e.changedTouches[0].clientY > 60) goNext();
         };
+         const burger =document.querySelector(".phone-burger");
+const nav = document.querySelector(".nav");
+
+burger.addEventListener("click", function() {
+    nav.classList.toggle("active");
+});
     </script>
 
 </body>
