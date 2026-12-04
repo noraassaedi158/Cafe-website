@@ -417,7 +417,7 @@ else:
 <?php endif; ?>
 
 <p style="text-align:center;">
-    <a href="about-us.php">Next: About Us</a>
+    <a href="about-us.html">Next: About Us</a>
 </p>
 
 <footer>
@@ -486,7 +486,7 @@ else:
 
         setTimeout(function () {
 
-            location.href = "about-us.php";
+            location.href = "about-us.html";
 
         }, 500);
     }
