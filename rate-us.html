@@ -1,142 +1,77 @@
 <!DOCTYPE html>
-<!-- rate-us.html -->
 <html>
 <head>
-    <title>Velora cafe - Rate Us</title>
-
-    <meta charset="UTF-8"> <!--بعرض الحروف العربية والانقلش والرموز بشكل صحيح-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--يخلي الصفحة تناسب مع احجام الشاشات-->
-
-    <link rel="stylesheet" href="main.css"> <!--الـ CSS المشترك للفريق-->
-    <link rel="icon" type="image/png" href="cafe-images/Velora.png">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us - VELORA</title>
+    <link rel="icon" href="cafe-images/Velora.png">
+    <link rel="stylesheet" href="main.css">
     <style>
-        /* الصفحة تظهر بنعومة لما تفتح  */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        body { animation: fadeIn 0.5s ease-in; }
+        body.leaving { opacity: 0; transition: opacity 0.5s; }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url("cafe-images/Velora.png") center / 50% no-repeat;
+            filter: blur(6px);
+            opacity: 0.25;
+            z-index: -1;
         }
-        body {
-            animation: fadeIn 0.5s ease-in;
-        }
-        body.leaving {
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-
-        /* السكرول يوقف عند كل سؤال */
-        html {
-            scroll-snap-type: y mandatory;
-            scroll-behavior: smooth;
-        }
-
-        header {
-            scroll-snap-align: start;
-        }
-
-        footer {
-            scroll-snap-align: end;
-        }
-
-        h1 {
-            text-align: center;
+        h1, h2 { text-align: center; color: #563B2C; }
+        p a { color: #563B2C; font-weight: bold; }
+        .about {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #FDF8F2;
             color: #563B2C;
-        }
-
-        p a {
-            color: #563B2C;
-            font-weight: bold;
-        }
-
-        /* كل سؤال في كرت لحاله  */
-        .question {
-            max-width: 500px;
-            margin: 30vh auto;
-            padding: 30px;
-            background-color: #c4a380;
-            border: 3px solid #563B2C;
-            border-radius: 10px;
-            color: #563B2C;
-            font-weight: bold;
-            scroll-snap-align: center;
-            transition: transform 0.5s ease;
-        }
-
-        /* لما يمر الماوس على السؤال يكبر */
-        .question:hover {
-            transform: scale(1.05);
-            background-color: #a58a6c;
-        }
-
-        #review-form input[type="text"],
-        #review-form input[type="email"],
-        #review-form textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 10px;
-            background-color: #E9D8C4;
             border: 2px solid #815C43;
             border-radius: 10px;
-            box-sizing: border-box;
         }
-
-        #review-form input[type="submit"] {
-            margin-top: 15px;
-            padding: 10px 25px;
-            background-color: #563B2C;
-            color: #E9D8C4;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.5s ease;
+        #team-list { width: fit-content; margin: 0 auto; }
+        .member { margin: 12px 0; }
+        .member a {
+            display: inline-block;
+            color: #563B2C;
+            font-weight: bold;
+            transition: transform 0.3s ease;
         }
-
-        #review-form input[type="submit"]:hover {
-            background-color: #815C43;
+        .member a:hover { transform: scale(1.15); }
+        .university-id {
+            margin-left: 10px;
+            color: #815C43;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
-
-        /* رسالة التحقق من الفورم */
-        #form-message.error {
-            color: #B85B56;
+        .member:hover .university-id { opacity: 1; }
+        @media (min-width: 1024px) {
+            .about { max-width: 800px; }
         }
-
-        #form-message.success {
-            color: #3a271d;
-        }
-
-        /* PHONE */
-        @media (max-width: 767px) {
-            .question {
-                max-width: 90%;
-                padding: 20px;
-            }
-            h1 {
-                font-size: 24px;
-            }
-        }
-
-        /* TABLET */
         @media (min-width: 768px) and (max-width: 1023px) {
-            .question {
-                max-width: 75%;
-            }
+            .about { margin: 30px 40px; }
+        }
+        @media (max-width: 767px) {
+            .about { margin: 20px 15px; }
+            .university-id { display: block; margin-left: 0; opacity: 1; }
         }
     </style>
 </head>
-
 <body>
-
     <header>
-         <div class="slideShow">
-        <ul class="slide">
-            <li id="slideOne"><img src= cafe-images/slideshow1.png  ></li>
-             <li id="slideTwo"><img src= cafe-images/slideshow2.png ></li>
-              <li id="slideThree"><img src= cafe-images/slideshow3.png></li>
-             <li id="slideFour"><img src= cafe-images/slideshow4.png ></li>
-        </ul>  
+        <div class="slideShow">
+            <ul class="slide">
+                <li id="slideOne"><img src="cafe-images/slideshow1.png" alt=""></li>
+                <li id="slideTwo"><img src="cafe-images/slideshow2.png" alt=""></li>
+                <li id="slideThree"><img src="cafe-images/slideshow3.png" alt=""></li>
+                <li id="slideFour"><img src="cafe-images/slideshow4.png" alt=""></li>
+            </ul>
         </div>
-        <button style=" background-color: #815C43;" class="i"><image src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" hieght="20%" width="20%"></image> </button> 
-        <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="Velora cafe">
+        <button style="background-color: #815C43;" class="i" type="button">
+            <img src="cafe-images/Minimalist Hamburger Menu Icon.png" class="phone-burger" height="20%" width="20%" alt="Menu">
+        </button>
+        <img src="cafe-images/Velora.png" height="200" width="250" class="logo" alt="VELORA logo">
          <nav class="nav">
         <a href="home.html" class="page">Home</a>
         <a href="intro.html" class="page">Intro</a>
@@ -149,96 +84,53 @@
     </nav>
     </header>
 
-    <main>
+    <div class="about">
+        <h1>About Us</h1>
+        <ul id="team-list">
+            <li class="member">
+                <a href="https://www.linkedin.com/in/razan-al-barakati-b92a8b449/" target="_blank" rel="noopener noreferrer">Razan AL-Barakati</a>
+                <span class="university-id">ID: 446008386</span>
+            </li>
+            <li class="member">
+                <a href="https://www.linkedin.com/in/nora-assaedi-7573b1364?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer">Nora Hasan Assaedi</a>
+                <span class="university-id">ID: 445007859</span>
+            </li>
+            <li class="member">
+                <a href="https://www.linkedin.com/in/mashael-al-sulami-1897ab389" target="_blank" rel="noopener noreferrer">Mashael Al-Sulami</a>
+                <span class="university-id">ID: 44610567</span>
+            </li>
+            <li class="member">
+                <span>Raghad</span>
+                <span class="university-id">ID: 44610964</span>
+            </li>
+        </ul>
 
-        <h1>Rate Us</h1>
+        <h2>How we portioned the project</h2>
+        <p><strong>Razan AL-Barakati:</strong> Recipe page design and development, About Us page design and development, PHP implementation of the Recipe page, SQL database implementation (Recipes table), and dynamic recipe display using PHP and MySQL, main scroll transition</p>
+        <p><strong>Nora Hasan Assaedi:</strong> Main.css, Menu page design and development, Menu Items pagedesign and development, responsive navigation bar, JavaScript slideshow, PHP implementation, SQL database (menu_item.sql), dynamic information (like price and menuitems) display using PHP and MySQL, and Dashboard menuItems.php.</p>
+        <p><strong>Mashael Al-Sulami:</strong> FAQ page design and development, rate us design and development, PHP implementation of the Review page, SQL database implementation (Reviews table), database connection, main dashboard connection, dashboard review section</p>
+        <p><strong>Raghad:</strong> made the video on the intro page, intro page, home page</p>
+    </div>
 
-        <!-- novalidate: نخلي التحقق على JavaScript بدل المتصفح -->
-        <form id="review-form" novalidate>
-
-            <div class="question">
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
-            </div>
-
-            <div class="question">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-
-            <div class="question">
-                <p>Rating:</p>
-                <input type="radio" id="r1" name="rating" value="1" required><label for="r1">★</label>
-                <input type="radio" id="r2" name="rating" value="2"><label for="r2">★★</label>
-                <input type="radio" id="r3" name="rating" value="3"><label for="r3">★★★</label>
-                <input type="radio" id="r4" name="rating" value="4"><label for="r4">★★★★</label>
-                <input type="radio" id="r5" name="rating" value="5"><label for="r5">★★★★★</label>
-            </div>
-
-            <div class="question">
-                <label for="feedback">Feedback:</label>
-                <textarea id="feedback" name="feedback" required></textarea>
-                <input type="submit" value="Submit">
-                <p id="form-message"></p>
-            </div>
-
-        </form>
-
-    </main>
-
-    <p><a href="faq.html">Next: FAQ</a></p>
-
+    <p><a href="rate-us.html">Next: Rate Us</a></p>
     <footer>
-        <p>© 2026 Velora cafe · Umm Al-Qura University</p>
+        <p>© 2026 VELORA · Umm Al-Qura University</p>
     </footer>
 
     <script>
-         let images=document.querySelectorAll(".slide img")
+        const images = document.querySelectorAll(".slide img");
         let currentIndex = 0;
-        images[currentIndex].classList.add("active");
-        function slidess(){
-            images[currentIndex].classList.remove("active")
-              currentIndex = (currentIndex + 1) % images.length;
-                 images[currentIndex].classList.add("active")
-        }
-         
-        setInterval(slidess, 3000);
-        // ===== يتحقق من الفورم =====
-        document.getElementById("review-form").onsubmit = function (e) {
-            e.preventDefault(); // نوقف الإرسال لين نتأكد من البيانات
 
-            let name = document.getElementById("name").value.trim();
-            let email = document.getElementById("email").value.trim();
-            let rating = document.querySelector('input[name="rating"]:checked');
-            let feedback = document.getElementById("feedback").value.trim();
-            let message = document.getElementById("form-message");
-
-            // شكل الإيميل الصحيح:
-            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (name === "") {
-                message.textContent = "Please enter your name.";
-                message.className = "error";
-            } else if (email === "") {
-                message.textContent = "Please enter your email.";
-                message.className = "error";
-            } else if (!emailPattern.test(email)) {
-                message.textContent = "Please enter a valid email, like name@example.com";
-                message.className = "error";
-            } else if (rating === null) {
-                message.textContent = "Please choose a rating.";
-                message.className = "error";
-            } else if (feedback === "") {
-                message.textContent = "Please write your feedback.";
-                message.className = "error";
-            } else {
-                message.textContent = "Thank you, " + name + "! Your review has been sent.";
-                message.className = "success";
-                this.reset(); // يفضي الفورم
+        if (images.length > 0) {
+            images[currentIndex].classList.add("active");
+            function slidess() {
+                images[currentIndex].classList.remove("active");
+                currentIndex = (currentIndex + 1) % images.length;
+                images[currentIndex].classList.add("active");
             }
-        };
+            setInterval(slidess, 3000);
+        }
 
-        // ===== في آخر الصفحة، السكرول ينقلك لصفحة FAQ  =====
         let canLeave = false;
         let startY = 0;
 
@@ -248,7 +140,7 @@
 
         function goNext() {
             document.body.classList.add("leaving");
-            setTimeout(function () { location.href = "faq.html"; }, 500);
+            setTimeout(function () { location.href = "rate-us.php"; }, 500);
         }
 
         window.onscroll = function () {
@@ -268,13 +160,15 @@
         window.ontouchend = function (e) {
             if (canLeave && startY - e.changedTouches[0].clientY > 60) goNext();
         };
-         const burger =document.querySelector(".phone-burger");
-const nav = document.querySelector(".nav");
 
-burger.addEventListener("click", function() {
-    nav.classList.toggle("active");
-});
+        const burger = document.querySelector(".phone-burger");
+        const nav = document.querySelector(".nav");
+        if (burger && nav) {
+            burger.addEventListener("click", function () {
+                nav.classList.toggle("active");
+            });
+        }
     </script>
-
 </body>
 </html>
+
